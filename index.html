@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário, Sarah! ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffd6e7, #e7d5ff, #ffe6f0);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    max-width: 550px;
+    width: 100%;
+    padding: 40px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(150,80,130,0.2);
+    animation: aparecer 1.5s ease;
+}
+
+h1 {
+    color: #d34e91;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.nome {
+    color: #a45bc4;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #655365;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.coracao {
+    font-size: 45px;
+    animation: pulsar 1.5s infinite;
+    margin-bottom: 15px;
+}
+
+button {
+    background: linear-gradient(45deg, #e66ca7, #b77be5);
+    border: none;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#surpresa {
+    display: none;
+    margin-top: 25px;
+    color: #bd528e;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+@keyframes pulsar {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flor {
+    position: fixed;
+    top: -30px;
+    animation: cair 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes cair {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="coracao">💗</div>
+
+    <h1>Feliz Aniversário!</h1>
+
+    <div class="nome">Sarah 🌷</div>
+
+    <p>
+        Hoje é o seu dia, e eu não poderia deixar passar
+        sem te desejar tudo de mais lindo que a vida pode oferecer.
+    </p>
+
+    <p>
+        Que nunca faltem motivos para sorrir, sonhos para realizar,
+        pessoas especiais ao seu lado e momentos inesquecíveis
+        para guardar no coração.
+    </p>
+
+    <p>
+        Que seu novo ciclo seja repleto de felicidade,
+        amor, saúde, conquistas e muitas surpresas boas.
+        Você merece tudo de melhor! ❤️
+    </p>
+
+    <div class="coracao">🎂✨</div>
+
+    <button onclick="mostrarSurpresa()">
+        Clique para uma surpresa 💌
+    </button>
+
+    <div id="surpresa">
+        Espero que seu dia seja tão especial quanto você!
+        Nunca deixe de ser essa pessoa incrível.
+        Que a vida continue te presenteando com motivos
+        para ser feliz. 
+
+        <br><br>
+        Com muito carinho! ❤️
+    </div>
+
+</div>
+
+<script>
+function mostrarSurpresa() {
+    document.getElementById("surpresa").style.display = "block";
+}
+
+const emojis = ["💗", "💕", "🌸", "✨", "💖"];
+
+setInterval(() => {
+    const flor = document.createElement("div");
+    flor.className = "flor";
+    flor.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    flor.style.left = Math.random() * 100 + "vw";
+    flor.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(flor);
+
+    setTimeout(() => flor.remove(), 8000);
+}, 500);
+</script>
+
+</body>
+</html>
